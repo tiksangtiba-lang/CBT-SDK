@@ -18,15 +18,15 @@ import type {
 } from '../types/cbt';
 
 export const DEFAULT_SCHOOL: SchoolProfile = {
-  name: 'SDN Nusantara 01',
+  name: 'SDK Sang Timur Batu',
   tagline: 'Sistem Penilaian Digital Sekolah Dasar',
-  npsn: '20104512',
-  address: 'Jl. Pendidikan No. 12, Kecamatan Harapan',
-  city: 'Indonesia',
-  principalName: 'Drs. Hendra Wijaya, M.Pd.',
+  npsn: '20539422',
+  address: 'Jl. Panglima Sudirman No. 59 A, Ngaglik, Kota Batu',
+  city: 'Kota Batu',
+  principalName: 'Caecilia Winarni S.Pd., M.M.',
   logoUrl: '',
   academicYear: '2026/2027',
-  semester: 'Ganjil',
+  semester: 'Genap',
   maintenanceMode: false,
   updatedAt: new Date().toISOString(),
 };

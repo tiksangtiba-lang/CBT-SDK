@@ -259,26 +259,26 @@ function logAudit_(actorName, actorRole, actorUid, action, target, details) {
 function mapSchool_(row) {
   if (!row) {
     return {
-      name: 'SDN Nusantara 01',
+      name: 'SDK Sang Timur Batu',
       tagline: 'Sistem Penilaian Digital Sekolah Dasar',
-      npsn: '',
-      address: '',
-      city: 'Indonesia',
-      principalName: '',
+      npsn: '20539422',
+      address: 'Jl. Panglima Sudirman No. 59 A, Ngaglik, Kota Batu',
+      city: 'Kota Batu',
+      principalName: 'Caecilia Winarni S.Pd., M.M.',
       logoUrl: '',
       academicYear: '2026/2027',
-      semester: 'Ganjil',
+      semester: 'Genap',
       maintenanceMode: false,
       updatedAt: new Date().toISOString(),
     };
   }
   return {
-    name: String(row.name || 'SDN Nusantara 01'),
+    name: String(row.name || 'SDK Sang Timur Batu'),
     tagline: String(row.tagline || 'Sistem Penilaian Digital Sekolah Dasar'),
-    npsn: String(row.npsn || ''),
-    address: String(row.address || ''),
-    city: String(row.city || ''),
-    principalName: String(row.principalName || ''),
+    npsn: String(row.npsn || '20539422'),
+    address: String(row.address || 'Jl. Panglima Sudirman No. 59 A, Ngaglik, Kota Batu'),
+    city: String(row.city || 'Kota Batu'),
+    principalName: String(row.principalName || 'Caecilia Winarni S.Pd., M.M.'),
     logoUrl: String(row.logoUrl || ''),
     academicYear: String(row.academicYear || '2026/2027'),
     semester: row.semester === 'Genap' ? 'Genap' : 'Ganjil',
@@ -1118,7 +1118,7 @@ function doPost(e) {
     if (action === 'save_school') {
       upsertRow_('schools', 'id', {
         id: 'default',
-        name: String(payload.name || 'SDN Nusantara 01'),
+        name: String(payload.name || 'SDK Sang Timur Batu'),
         tagline: String(payload.tagline || 'Sistem Penilaian Digital Sekolah Dasar'),
         npsn: String(payload.npsn || ''),
         address: String(payload.address || ''),
