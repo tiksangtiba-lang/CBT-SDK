@@ -1,0 +1,6 @@
+{
+  "name": "CBT SUMATIF SD",
+  "description": "Sistem Penilaian Digital Sekolah Dasar — Aplikasi Computer Based Test (CBT) responsif, aman, dan siap digunakan untuk penilaian sumatif SD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
