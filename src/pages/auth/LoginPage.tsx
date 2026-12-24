@@ -287,8 +287,9 @@ export function LoginPage({
                     <li>
                       Simpan URL Web App (berakhiran <code className="font-mono bg-slate-100 px-1 rounded">/exec</code>)
                       ke variabel environment <code className="font-mono bg-slate-100 px-1 rounded">GAS_WEB_APP_URL</code>{' '}
-                      di panel <strong>Secrets</strong> (opsional tambahkan{' '}
-                      <code className="font-mono bg-slate-100 px-1 rounded">GAS_SHARED_SECRET</code>).
+                      di <strong>Vercel → Settings → Environment Variables</strong> atau panel <strong>Secrets</strong>{' '}
+                      (opsional tambahkan <code className="font-mono bg-slate-100 px-1 rounded">GAS_SHARED_SECRET</code>),
+                      lalu lakukan <strong>Redeploy</strong>.
                     </li>
                   </ol>
 
@@ -322,6 +323,28 @@ export function LoginPage({
                 </div>
               ) : (
                 <>
+                  {/* Friendly retry banner for transient network/secret errors */}
+                  {connectionError && (
+                    <div
+                      role="alert"
+                      className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed flex flex-wrap items-center justify-between gap-3"
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+                        <span>{connectionError}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleRetry}
+                        disabled={retrying}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold rounded-lg cursor-pointer shrink-0 disabled:opacity-60"
+                      >
+                        <RefreshCw className={`w-3.5 h-3.5 ${retrying ? 'animate-spin' : ''}`} />
+                        Coba Lagi
+                      </button>
+                    </div>
+                  )}
+
                   {/* First-run admin bootstrap banner */}
                   {needsBootstrap && (
                     <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed flex items-start gap-2.5">

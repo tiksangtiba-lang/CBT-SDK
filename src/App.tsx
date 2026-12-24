@@ -95,11 +95,11 @@ function AppInner() {
         setGasConfigured(false);
         setConnectionError('');
       } else {
-        setGasConfigured(false);
+        setGasConfigured(true);
         setConnectionError(
           err instanceof Error
             ? err.message
-            : 'Gagal menghubungi Google Apps Script Web App URL.'
+            : 'Gagal menghubungi server Google Spreadsheet. Periksa koneksi lalu coba lagi.'
         );
       }
     } finally {

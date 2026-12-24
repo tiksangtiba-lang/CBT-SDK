@@ -11,8 +11,17 @@ const ALLOWED_GAS_HOSTS = new Set([
   'script.googleusercontent.com',
 ]);
 
+/**
+ * Opsional fallback URL Web App Apps Script (berakhiran /exec) HANYA di sisi server.
+ * Prioritas utama tetap membaca process.env.GAS_WEB_APP_URL.
+ * PENTING: Untuk repository GitHub Public, biarkan kosong dan atur GAS_WEB_APP_URL
+ * di AI Studio Secrets / Environment Variables (atau aktifkan SHARED_SECRET/GAS_SHARED_SECRET bila diisi).
+ */
+const DEFAULT_GAS_WEB_APP_URL =
+  'https://script.google.com/macros/s/AKfycbxBW6_gDiGSgKfnAtxxr3D3yc2f8Y4vs8ZSzIy2HbgYxgnm3IHk99B8tfMKUONMW3fUyA/exec';
+
 function getValidatedGasUrl(): string | null {
-  const raw = (process.env.GAS_WEB_APP_URL || '').trim();
+  const raw = (process.env.GAS_WEB_APP_URL || DEFAULT_GAS_WEB_APP_URL || '').trim();
   if (!raw) return null;
   try {
     const parsed = new URL(raw);
